@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://b5d4i05kmo2wc"]
+
+[ext_resource type="PackedScene" uid="uid://4t26h02iu74x" path="res://realDrag.glb" id="1_svqyq"]
+[ext_resource type="Script" uid="uid://210qevhqkgpm" path="res://vehicle_base.gd" id="2_rh4e5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rh4e5"]
+size = Vector3(2, 1, 6.25)
+
+[node name="realDrag" instance=ExtResource("1_svqyq")]
+script = ExtResource("2_rh4e5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48543262, 0.36407423)
+shape = SubResource("BoxShape3D_rh4e5")

@@ -1,0 +1,121 @@
+[gd_scene load_steps=18 format=3 uid="uid://oni1xxguirx"]
+
+[ext_resource type="PackedScene" uid="uid://yullnas1wxgb" path="res://scenes/trackHood.tscn" id="1_qt6nr"]
+[ext_resource type="Script" path="res://timing_system.gd" id="5_6gx7d"]
+[ext_resource type="PackedScene" uid="uid://dr1qaglmyyqny" path="res://start_tree.glb" id="5_fp1em"]
+[ext_resource type="PackedScene" path="res://sedan.tscn" id="6_7ijlv"]
+[ext_resource type="Script" path="res://CameraController.gd" id="7_awkn3"]
+[ext_resource type="Script" path="res://start_tree.gd" id="7_bhfh8"]
+[ext_resource type="PackedScene" path="res://real_drag.tscn" id="8_awkn3"]
+[ext_resource type="Script" path="res://sedanController.gd" id="8_iquii"]
+[ext_resource type="Script" uid="uid://113mxh22bnum" path="res://cameras.gd" id="9_awkn3"]
+[ext_resource type="Script" uid="uid://btlva0x46f8hi" path="res://race_manager.gd" id="10_iquii"]
+
+[sub_resource type="Environment" id="Environment_fp1em"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7678y"]
+size = Vector3(24, 1, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fp1em"]
+size = Vector3(24, 0.2, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6gx7d"]
+albedo_color = Color(1, 1, 0.019607844, 1)
+metallic = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fp1em"]
+size = Vector3(24, 1, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6gx7d"]
+size = Vector3(24, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bhfh8"]
+albedo_color = Color(1, 1, 0, 1)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="Node3D" parent="." instance=ExtResource("1_qt6nr")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." groups=["car_cameras"]]
+environment = SubResource("Environment_fp1em")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(0.64641696, 0.14828917, 0.7484353, -0.70999175, -0.242286, 0.66121817, 0.27938688, -0.9588055, -0.05133371, 0, 38.421753, 0)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(0.6464169, 0.14828914, 0.74843544, -0.7099917, -0.24228595, 0.6612181, 0.27938685, -0.9588054, -0.05133368, 0, 38.421753, -518.0867)
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(0.6464169, 0.14828914, 0.74843544, -0.7099917, -0.24228595, 0.6612181, 0.27938685, -0.95880544, -0.05133368, 0, 38.421753, -1036.0684)
+
+[node name="DirectionalLight3D4" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(0.6464169, 0.14828914, 0.74843544, -0.7099917, -0.24228595, 0.6612181, 0.27938685, -0.95880544, -0.05133368, 0, 38.421753, 524.4691)
+
+[node name="DirectionalLight3D5" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(0.6464169, 0.14828914, 0.74843544, -0.7099917, -0.24228595, 0.6612181, 0.27938685, -0.95880544, -0.05133368, 0, 38.421753, 876.4648)
+
+[node name="StartLine" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -402)
+script = ExtResource("5_6gx7d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StartLine"]
+shape = SubResource("BoxShape3D_7678y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StartLine"]
+mesh = SubResource("BoxMesh_fp1em")
+skeleton = NodePath("../CollisionShape3D")
+surface_material_override/0 = SubResource("StandardMaterial3D_6gx7d")
+
+[node name="FinishLine" type="Area3D" parent="."]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="FinishLine"]
+shape = SubResource("BoxShape3D_fp1em")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FinishLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02890139, 0)
+mesh = SubResource("BoxMesh_6gx7d")
+surface_material_override/0 = SubResource("StandardMaterial3D_bhfh8")
+
+[node name="start_tree" parent="." instance=ExtResource("5_fp1em")]
+transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, 0, 0, -400.1866)
+script = ExtResource("7_bhfh8")
+
+[node name="realDrag" parent="." instance=ExtResource("8_awkn3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5928345, 0, -405.44)
+
+[node name="Node3D2" type="Node3D" parent="realDrag" groups=["car_cameras"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8694, 0, 0.44000244)
+script = ExtResource("9_awkn3")
+
+[node name="Node3D3" type="Node3D" parent="realDrag"]
+script = ExtResource("7_awkn3")
+
+[node name="Camera3D" type="Camera3D" parent="realDrag/Node3D3" groups=["car_cameras"]]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.498, -3.165)
+current = true
+
+[node name="Sedan" parent="." instance=ExtResource("6_7ijlv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2765656, 0, -405)
+script = ExtResource("8_iquii")
+
+[node name="Node" type="Node" parent="."]
+script = ExtResource("9_awkn3")
+
+[node name="Camera1" type="Camera3D" parent="Node"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6116943, 0)
+current = true
+
+[node name="Camera2" type="Camera3D" parent="Node"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2.612, -411.201)
+current = true
+
+[node name="Camera3" type="Camera3D" parent="Node"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6116943, 0)
+current = true
+
+[node name="Camera4" type="Camera3D" parent="Node"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6116943, 0)
+current = true
+
+[node name="race_manager" type="Node3D" parent="."]
+script = ExtResource("10_iquii")

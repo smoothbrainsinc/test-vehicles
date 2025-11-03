@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3 uid="uid://bceu4dbgapauo"]
+
+[ext_resource type="PackedScene" uid="uid://4t26h02iu74x" path="res://realDrag.glb" id="1_an833"]
+[ext_resource type="Script" path="res://vehicle_debug_overlay.gd" id="3_1ebpn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g8ksb"]
+size = Vector3(1.71, 1.08, 6.29)
+
+[node name="realDrag" instance=ExtResource("1_an833")]
+mass = 500.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54672337, 0.3795867)
+shape = SubResource("BoxShape3D_g8ksb")
+
+[node name="wheelFL" type="VehicleWheel3D" parent="." index="2"]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0.238, 0, 3.359)
+use_as_steering = true
+wheel_radius = 0.13
+wheel_rest_length = 0.2
+wheel_friction_slip = 10.0
+suspension_stiffness = 10.0
+suspension_max_force = 10000.0
+
+[node name="wheelFR" type="VehicleWheel3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.238, 0, 3.359)
+use_as_steering = true
+wheel_radius = 0.13
+wheel_rest_length = 0.2
+wheel_friction_slip = 10.0
+suspension_stiffness = 10.0
+suspension_max_force = 10000.0
+
+[node name="wheelRL" type="VehicleWheel3D" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.554, 0.27, -0.794)
+use_as_traction = true
+wheel_rest_length = 0.2
+wheel_friction_slip = 10.0
+suspension_travel = 0.3
+suspension_stiffness = 10.0
+suspension_max_force = 10000.0
+
+[node name="wheelRR" type="VehicleWheel3D" parent="." index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.554, 0.27, -0.794)
+use_as_traction = true
+wheel_rest_length = 0.2
+wheel_friction_slip = 10.0
+suspension_travel = 0.3
+suspension_stiffness = 10.0
+suspension_max_force = 10000.0
+
+[node name="Node3D" type="Node3D" parent="." index="6"]
+transform = Transform3D(1, 0, 0, 0, 0.999536, 0.030468741, 0, -0.030468741, 0.999536, 0, -0.16092528, 0.004905467)
+script = ExtResource("3_1ebpn")

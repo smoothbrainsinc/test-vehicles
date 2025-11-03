@@ -1,0 +1,41 @@
+[gd_scene load_steps=3 format=3 uid="uid://dqa2tiyjsk4hj"]
+
+[ext_resource type="PackedScene" uid="uid://e4d816sofbk4" path="res://buckit.glb" id="1_aoo7h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vub7k"]
+size = Vector3(3.275, 2.09, 4.905)
+
+[node name="buckit" instance=ExtResource("1_aoo7h")]
+mass = 400.0
+
+[node name="wheelFR" type="VehicleWheel3D" parent="." index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.804, 0.3, 3.132)
+use_as_steering = true
+wheel_radius = 0.3
+wheel_rest_length = 0.3
+wheel_friction_slip = 10.0
+
+[node name="wheelFL" type="VehicleWheel3D" parent="." index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.804, 0.3, 3.132)
+use_as_steering = true
+wheel_radius = 0.3
+wheel_rest_length = 0.3
+wheel_friction_slip = 10.0
+
+[node name="wheelRR" type="VehicleWheel3D" parent="." index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.287, 0.625, -0.813)
+use_as_traction = true
+wheel_radius = 0.625
+wheel_rest_length = 0.625
+wheel_friction_slip = 10.0
+
+[node name="wheelRL" type="VehicleWheel3D" parent="." index="9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.287, 0.625, -0.813)
+use_as_traction = true
+wheel_radius = 0.625
+wheel_rest_length = 0.625
+wheel_friction_slip = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="10"]
+transform = Transform3D(1, 0, 0, 0, 1, -0.00015707687, 0, 0.00015707687, 1, 0, 1.0686929, 0.987)
+shape = SubResource("BoxShape3D_vub7k")

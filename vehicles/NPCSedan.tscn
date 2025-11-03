@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://ccotwgacmh15b"]
+
+[ext_resource type="PackedScene" uid="uid://gyyoixdj4q0b" path="res://sedan.glb" id="1_7f47g"]
+[ext_resource type="Script" path="res://sedanController.gd" id="2_nk8f6"]
+[ext_resource type="Script" path="res://vehicle_debug_overlay.gd" id="3_nk8f6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nk8f6"]
+size = Vector3(2.585, 1.715, 6.245)
+
+[node name="NPCSedan" type="VehicleBody3D"]
+
+[node name="NPCSedan" parent="." instance=ExtResource("1_7f47g")]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)
+mass = 400.0
+script = ExtResource("2_nk8f6")
+
+[node name="wheelFR" type="VehicleWheel3D" parent="NPCSedan"]
+transform = Transform3D(1, 0, 0, 0, 1.0000006, 0, 0, 0, 1.0000006, -1.12, 0.415, 1.771)
+use_as_steering = true
+wheel_radius = 0.415
+
+[node name="wheelFL" type="VehicleWheel3D" parent="NPCSedan"]
+transform = Transform3D(1, 0, 0, 0, 1.0000006, 0, 0, 0, 1.0000006, 1.112, 0.415, 1.771)
+use_as_steering = true
+wheel_radius = 0.415
+
+[node name="wheelRR" type="VehicleWheel3D" parent="NPCSedan"]
+transform = Transform3D(1, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, -1.112, 0.415, -2.299)
+use_as_traction = true
+wheel_radius = 0.415
+
+[node name="wheelRL" type="VehicleWheel3D" parent="NPCSedan"]
+transform = Transform3D(1, 0, 0, 0, 1.0000008, -1.8626451e-09, 0, 1.8626451e-09, 1.0000008, 1.12, 0.415, -2.299)
+engine_force = 2000.0
+use_as_traction = true
+wheel_radius = 0.415
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPCSedan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 1.105, -0.53)
+shape = SubResource("BoxShape3D_nk8f6")
+
+[node name="Node3D" type="Node3D" parent="NPCSedan"]
+transform = Transform3D(1, 0, 0, 0, 0.9995365, -0.03046876, 0, 0.03046876, 0.9995365, 1.12, 0.23104762, -2.2979326)
+script = ExtResource("3_nk8f6")

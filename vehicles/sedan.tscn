@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3 uid="uid://dadn25x8nvf0v"]
+
+[ext_resource type="Script" uid="uid://csu0fxy4n5e3o" path="res://vehicles/sedanController.gd" id="1_yh64t"]
+[ext_resource type="PackedScene" uid="uid://gyyoixdj4q0b" path="res://sedan.glb" id="1_yric4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1dgtc"]
+size = Vector3(2.635, 1.18, 6.29)
+
+[sub_resource type="Environment" id="Environment_y6l0k"]
+
+[node name="sedan" type="VehicleBody3D"]
+mass = 1440.0
+script = ExtResource("1_yh64t")
+
+[node name="sedan" parent="." instance=ExtResource("1_yric4")]
+transform = Transform3D(1, 0, 0, 0, 0.9995357, -0.030468732, 0, 0.030468732, 0.9995357, 0, 0.161, 0)
+mass = 400.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="sedan"]
+transform = Transform3D(1, 0, 0, 0, 1.0000008, -1.8626451e-09, 0, 1.8626451e-09, 1.0000008, 0, 1.1367393, -0.5166365)
+shape = SubResource("BoxShape3D_1dgtc")
+
+[node name="wheelFR" type="VehicleWheel3D" parent="sedan"]
+transform = Transform3D(1, 0, 0, 0, 1.0000006, 0, 0, 0, 1.0000006, -1.12, 0.5463525, 1.7713459)
+use_as_steering = true
+wheel_radius = 0.415
+
+[node name="wheelFL" type="VehicleWheel3D" parent="sedan"]
+transform = Transform3D(1, 0, 0, 0, 1.0000006, 0, 0, 0, 1.0000006, 1.112, 0.5159999, 1.772271)
+use_as_steering = true
+wheel_radius = 0.415
+
+[node name="wheelRR" type="VehicleWheel3D" parent="sedan"]
+transform = Transform3D(1, 0, 0, 0, 1.0000004, 0, 0, 0, 1.0000004, -1.112, 0.36423516, -2.299103)
+use_as_traction = true
+wheel_radius = 0.415
+
+[node name="wheelRL" type="VehicleWheel3D" parent="sedan"]
+transform = Transform3D(1, 0, 0, 0, 1.0000008, -1.8626451e-09, 0, 1.8626451e-09, 1.0000008, 1.12, 0.36423516, -2.299103)
+use_as_traction = true
+wheel_radius = 0.415
+
+[node name="Node3D" type="Node3D" parent="sedan"]
+transform = Transform3D(1, 0, 0, 0, 0.999536, 0.030468741, 0, -0.030468741, 0.999536, 0, -0.16092528, 0.004905467)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_y6l0k")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(0.64641696, 0.14828919, 0.7484353, -0.76298445, 0.12563385, 0.6340908, 0, -0.9809315, 0.1943542, 0, 38.421753, 0)

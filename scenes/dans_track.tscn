@@ -1,0 +1,62 @@
+[gd_scene load_steps=12 format=3 uid="uid://fwu67wqqtxpd"]
+
+[ext_resource type="PackedScene" uid="uid://bm5ji86nt57kx" path="res://scenes/track1000.tscn" id="1_mcas1"]
+[ext_resource type="PackedScene" uid="uid://bbssvd4xrvryt" path="res://scenes/grounds.tscn" id="2_04u10"]
+[ext_resource type="Script" path="res://timing_system.gd" id="4_vx7pv"]
+[ext_resource type="PackedScene" uid="uid://dr1qaglmyyqny" path="res://start_tree.glb" id="5_euldt"]
+[ext_resource type="Script" path="res://start_tree.gd" id="6_7shus"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pi6ar"]
+size = Vector3(12, 1, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hsrn0"]
+size = Vector3(12, 0.2, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v0e54"]
+albedo_color = Color(1, 1, 0.019607844, 1)
+metallic = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_67utb"]
+size = Vector3(12, 1, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7bjy2"]
+size = Vector3(12, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hvfri"]
+albedo_color = Color(1, 1, 0, 1)
+
+[node name="DansTrack" type="Node3D"]
+
+[node name="track" parent="." instance=ExtResource("1_mcas1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -500)
+
+[node name="grounds" parent="." instance=ExtResource("2_04u10")]
+
+[node name="StartLine" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -402)
+script = ExtResource("4_vx7pv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StartLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("BoxShape3D_pi6ar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StartLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("BoxMesh_hsrn0")
+skeleton = NodePath("../CollisionShape3D")
+surface_material_override/0 = SubResource("StandardMaterial3D_v0e54")
+
+[node name="FinishLine" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="FinishLine"]
+shape = SubResource("BoxShape3D_67utb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FinishLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02890139, 0)
+mesh = SubResource("BoxMesh_7bjy2")
+surface_material_override/0 = SubResource("StandardMaterial3D_hvfri")
+
+[node name="start_tree" parent="." instance=ExtResource("5_euldt")]
+transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, 0, 0, -400.1866)
+script = ExtResource("6_7shus")

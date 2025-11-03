@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4emlhfxewcm1"]
+
+[ext_resource type="PackedScene" uid="uid://fwu67wqqtxpd" path="res://scenes/dans_track.tscn" id="1_5n4nh"]
+[ext_resource type="Script" uid="uid://btlva0x46f8hi" path="res://race_manager.gd" id="4_6aisw"]
+[ext_resource type="Script" uid="uid://113mxh22bnum" path="res://cameras.gd" id="5_fjp6s"]
+
+[node name="root" type="Node3D"]
+transform = Transform3D(0.9977103, 0, 0.0676322, 0, 1, 0, -0.0676322, 0, 0.9977103, 0, 0, 0)
+
+[node name="race_manager" type="Node3D" parent="."]
+script = ExtResource("4_6aisw")
+
+[node name="DansTrack" parent="." instance=ExtResource("1_5n4nh")]
+
+[node name="Cameras" type="Node3D" parent="."]
+script = ExtResource("5_fjp6s")
+
+[node name="Camera1" type="Camera3D" parent="Cameras"]
+transform = Transform3D(-1, 8.379102e-09, -8.70203e-08, 0, 0.9953962, 0.09584575, 8.742278e-08, 0.09584575, -0.9953962, 0, 7.465, -450)
+projection = 1
+size = 7.98
+
+[node name="Camera2" type="Camera3D" parent="Cameras"]
+transform = Transform3D(0.9099613, 0, -0.41469324, 0, 1, 0, 0.41469324, 0, 0.9099613, -6.865, 1.2, -200)
+
+[node name="Camera3" type="Camera3D" parent="Cameras"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.86, 1.22, -200)
+
+[node name="Camera4" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1.0000001, 0, 0, 0, 0.9396927, 0.34202015, 0, -0.3420202, 0.9396927, -2.5112214, 5.011697, 7.849771)
+
+[node name="Camera5" type="Camera3D" parent="Cameras"]
+transform = Transform3D(-1, -2.1149484e-08, 8.482595e-08, 0, 0.9702957, 0.2419219, -8.742278e-08, 0.2419219, -0.9702957, 0, 21.78801, -477.25858)
+projection = 1
+size = 7.98
+
+[node name="Camera6" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1.0000001, -1.8626451e-09, 3.7252903e-09, 0, 0.90258527, 0.43051112, 0, -0.43051115, 0.9025853, 0.11899948, 10.79549, 369.353)
+
+[node name="Camera7" type="Camera3D" parent="Cameras"]
+transform = Transform3D(-0.56640637, 0, 0.8241262, 0, 1, 0, -0.8241262, 0, -0.56640637, 25.625, 4.52, -402)
+
+[node name="Camera8" type="Camera3D" parent="Cameras"]
+transform = Transform3D(-4.371139e-08, 0.34202012, -0.9396926, 0, 0.9396926, 0.34202012, 1, 1.4950174e-08, -4.107527e-08, -7.32, 2.735, 0)
+
+[node name="Node" type="Node" parent="."]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Node"]
+transform = Transform3D(0.9844787, 0.103371836, 0.14183089, -0.17550425, 0.5798569, 0.7955906, 4.8604065e-08, -0.80813384, 0.588999, 0, 50.41832, -447.63742)
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="Node"]
+transform = Transform3D(0.9844787, 0.10337185, 0.14183089, -0.17550425, 0.5798569, 0.7955906, 4.8604065e-08, -0.80813384, 0.588999, 0, 50.41832, -189.45404)
+
+[node name="DirectionalLight3D3" type="DirectionalLight3D" parent="Node"]
+transform = Transform3D(0.9844787, 0.10337185, 0.14183089, -0.17550425, 0.5798569, 0.7955906, 4.8604065e-08, -0.80813384, 0.588999, 0, 50.41832, 97.74722)

@@ -1,0 +1,103 @@
+[gd_scene load_steps=2 format=3 uid="uid://dwdpt7gk8y0ak"]
+
+[ext_resource type="Script" uid="uid://cym2i1mhv8i82" path="res://car_selection_script.gd" id="1_4yt6y"]
+
+[node name="CarSelectionScreen" type="Node"]
+script = ExtResource("1_4yt6y")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.5
+offset_top = -72.0
+offset_right = 73.5
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="Control/VBoxContainer"]
+layout_mode = 2
+text = "SELECT YOUR CARS"
+
+[node name="PlayerPanel" type="Panel" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(400, 150)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/VBoxContainer/PlayerPanel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control/VBoxContainer/PlayerPanel/VBoxContainer"]
+layout_mode = 2
+text = "YOUR CAR"
+
+[node name="CarName" type="Label" parent="Control/VBoxContainer/PlayerPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Stats" type="Label" parent="Control/VBoxContainer/PlayerPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer/PlayerPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Control/VBoxContainer/PlayerPanel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "<"
+
+[node name="Button2" type="Button" parent="Control/VBoxContainer/PlayerPanel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = ">"
+
+[node name="NPCPanel" type="Panel" parent="Control/VBoxContainer"]
+custom_minimum_size = Vector2(400, 150)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/VBoxContainer/NPCPanel"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control/VBoxContainer/NPCPanel/VBoxContainer"]
+layout_mode = 2
+text = "OPPONENT"
+
+[node name="CarName" type="Label" parent="Control/VBoxContainer/NPCPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Stats" type="Label" parent="Control/VBoxContainer/NPCPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/VBoxContainer/NPCPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Control/VBoxContainer/NPCPanel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "<"
+
+[node name="Button2" type="Button" parent="Control/VBoxContainer/NPCPanel/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = ">"
+
+[node name="StartButton" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+text = "START"
+
+[connection signal="pressed" from="Control/VBoxContainer/PlayerPanel/VBoxContainer/HBoxContainer/Button" to="." method="_on_player_prev_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/PlayerPanel/VBoxContainer/HBoxContainer/Button2" to="." method="_on_player_next_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/NPCPanel/VBoxContainer/HBoxContainer/Button" to="." method="_on_npc_prev_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/NPCPanel/VBoxContainer/HBoxContainer/Button2" to="." method="_on_npc_next_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/StartButton" to="." method="_on_start_race_pressed"]

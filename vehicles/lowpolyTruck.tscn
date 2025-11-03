@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://boyltycnoly0r"]
+
+[ext_resource type="PackedScene" uid="uid://b1ysg7tbnhu4y" path="res://lopolyTruck.glb" id="1_eg174"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2jckn"]
+size = Vector3(2.535, 1.805, 5.005)
+
+[node name="lowTruck" type="VehicleBody3D"]
+
+[node name="lopolyTruck" parent="." instance=ExtResource("1_eg174")]
+
+[node name="wheelFL" type="VehicleWheel3D" parent="lopolyTruck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 1.119)
+use_as_steering = true
+wheel_radius = 0.4
+wheel_friction_slip = 5.0
+
+[node name="wheelFR" type="VehicleWheel3D" parent="lopolyTruck"]
+transform = Transform3D(0.9999756, -9.747361e-05, 0.00698058, 0, 0.99990255, 0.01396218, -0.00698126, -0.01396184, 0.99987817, -0.8, 0, 1.119)
+use_as_steering = true
+wheel_radius = 0.4
+wheel_friction_slip = 5.0
+
+[node name="wheelRL" type="VehicleWheel3D" parent="lopolyTruck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, -2.305)
+use_as_traction = true
+wheel_radius = 0.4
+wheel_friction_slip = 5.0
+
+[node name="wheelRR" type="VehicleWheel3D" parent="lopolyTruck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, -2.305)
+use_as_traction = true
+wheel_radius = 0.4
+wheel_friction_slip = 5.0
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="lopolyTruck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, -0.6)
+shape = SubResource("BoxShape3D_2jckn")

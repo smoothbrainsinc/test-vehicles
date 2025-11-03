@@ -1,0 +1,67 @@
+[gd_scene load_steps=2 format=3 uid="uid://bm5ji86nt57kx"]
+
+[ext_resource type="PackedScene" uid="uid://cwfxatjqfiywr" path="res://scenes/track_section.tscn" id="1_8r6br"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="TrackSection" parent="." instance=ExtResource("1_8r6br")]
+
+[node name="TrackSection2" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50)
+
+[node name="TrackSection3" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)
+
+[node name="TrackSection4" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 150)
+
+[node name="TrackSection5" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 200)
+
+[node name="TrackSection6" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 250)
+
+[node name="TrackSection7" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 300)
+
+[node name="TrackSection8" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 350)
+
+[node name="TrackSection9" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 400)
+
+[node name="TrackSection10" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 450)
+
+[node name="TrackSection11" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 500)
+
+[node name="TrackSection12" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 550)
+
+[node name="TrackSection13" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 600)
+
+[node name="TrackSection14" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 650)
+
+[node name="TrackSection15" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 700)
+
+[node name="TrackSection16" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 750)
+
+[node name="TrackSection17" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 800)
+
+[node name="TrackSection18" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 850)
+
+[node name="TrackSection19" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 900)
+
+[node name="TrackSection20" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 950)
+
+[node name="TrackSection21" parent="." instance=ExtResource("1_8r6br")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1000)

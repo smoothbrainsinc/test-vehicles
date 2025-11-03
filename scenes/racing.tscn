@@ -1,0 +1,94 @@
+[gd_scene load_steps=5 format=3 uid="uid://bfqc4s7o6aqkd"]
+
+[ext_resource type="PackedScene" uid="uid://cdff037tr46x2" path="res://surface.tscn" id="1_ov857"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0yiun"]
+size = Vector3(100, 0.1, 1500)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ghd3d"]
+size = Vector3(100, 0.1, 1500)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qc7d4"]
+albedo_color = Color(0.06532451, 0.32128885, 1.92523e-07, 1)
+
+[node name="Node3D" type="Node3D"]
+
+[node name="lawn" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -200)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="lawn"]
+shape = SubResource("BoxShape3D_0yiun")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="lawn/CollisionShape3D"]
+mesh = SubResource("BoxMesh_ghd3d")
+surface_material_override/0 = SubResource("StandardMaterial3D_qc7d4")
+
+[node name="RightLane" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="StaticBody3D" parent="RightLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -500)
+
+[node name="StaticBody3D2" parent="RightLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -400)
+
+[node name="StaticBody3D3" parent="RightLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 500)
+
+[node name="StaticBody3D4" parent="RightLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 300)
+
+[node name="StaticBody3D5" parent="RightLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 200)
+
+[node name="StaticBody3D6" parent="RightLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -200)
+
+[node name="StaticBody3D7" parent="RightLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -300)
+
+[node name="StaticBody3D8" parent="RightLane" instance=ExtResource("1_ov857")]
+
+[node name="StaticBody3D9" parent="RightLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
+
+[node name="StaticBody3D10" parent="RightLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 400)
+
+[node name="StaticBody3D11" parent="RightLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)
+
+[node name="LeftLane" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="StaticBody3D" parent="LeftLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -500)
+
+[node name="StaticBody3D2" parent="LeftLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -400)
+
+[node name="StaticBody3D3" parent="LeftLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 500)
+
+[node name="StaticBody3D4" parent="LeftLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 300)
+
+[node name="StaticBody3D5" parent="LeftLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 200)
+
+[node name="StaticBody3D6" parent="LeftLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -200)
+
+[node name="StaticBody3D7" parent="LeftLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -300)
+
+[node name="StaticBody3D8" parent="LeftLane" instance=ExtResource("1_ov857")]
+
+[node name="StaticBody3D9" parent="LeftLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
+
+[node name="StaticBody3D10" parent="LeftLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 400)
+
+[node name="StaticBody3D11" parent="LeftLane" instance=ExtResource("1_ov857")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)

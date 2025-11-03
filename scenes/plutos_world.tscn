@@ -1,0 +1,87 @@
+[gd_scene load_steps=9 format=3 uid="uid://c7d80fgdothv1"]
+
+[ext_resource type="PackedScene" uid="uid://dfkyx6eyx8b2j" path="res://pintoe.glb" id="1_mjjvx"]
+[ext_resource type="Script" uid="uid://xp26us2hh6d5" path="res://CarController.gd" id="2_nlne7"]
+[ext_resource type="Script" uid="uid://cmkadxnt4a62k" path="res://CameraController.gd" id="3_i1uel"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nlne7"]
+size = Vector3(500, 0.1, 500)
+
+[sub_resource type="BoxMesh" id="BoxMesh_i1uel"]
+size = Vector3(500, 0.1, 500)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rcet0"]
+albedo_color = Color(0.019607844, 0.7294118, 0.18039216, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v1i5n"]
+size = Vector3(3, 1.543, 4.5)
+
+[sub_resource type="Environment" id="Environment_i1uel"]
+
+[node name="PlutosWorld" type="Node3D"]
+
+[node name="surface" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="surface"]
+shape = SubResource("BoxShape3D_nlne7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="surface"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009008408, -2.3841858e-07, 0.032262802)
+mesh = SubResource("BoxMesh_i1uel")
+surface_material_override/0 = SubResource("StandardMaterial3D_rcet0")
+
+[node name="pintoe" parent="." instance=ExtResource("1_mjjvx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.466419, 2.0204718, -12.149772)
+script = ExtResource("2_nlne7")
+max_steering = 5.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="pintoe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7368121, 0)
+shape = SubResource("BoxShape3D_v1i5n")
+
+[node name="wheelFL" type="VehicleWheel3D" parent="pintoe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, 1.3)
+use_as_steering = true
+wheel_radius = 0.328
+wheel_friction_slip = 5.0
+
+[node name="wheelFR" type="VehicleWheel3D" parent="pintoe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, 1.3)
+use_as_steering = true
+wheel_radius = 0.164
+wheel_friction_slip = 5.0
+
+[node name="wheelRL" type="VehicleWheel3D" parent="pintoe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0, -1.25)
+use_as_traction = true
+wheel_radius = 0.328
+wheel_friction_slip = 5.0
+
+[node name="wheelRR" type="VehicleWheel3D" parent="pintoe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0, -1.25)
+use_as_traction = true
+wheel_radius = 0.328
+wheel_friction_slip = 5.0
+
+[node name="Cameras" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4765954, 0.9947989, 0)
+script = ExtResource("3_i1uel")
+
+[node name="Camera1" type="Camera3D" parent="Cameras" groups=["car_cameras"]]
+transform = Transform3D(-4.371139e-08, 0.34202012, -0.9396926, 0, 0.9396926, 0.34202012, 1, 1.4950174e-08, -4.1075268e-08, -72.69351, 2, -10.18285)
+
+[node name="Camera2" type="Camera3D" parent="Cameras" groups=["car_cameras"]]
+transform = Transform3D(-0.99254614, 0.041681748, -0.11451966, 0, 0.9396926, 0.34202012, 0.12186928, 0.33947074, -0.9326883, 0, 2, -16.864)
+doppler_tracking = 2
+
+[node name="Camera3" type="Camera3D" parent="Cameras" groups=["car_cameras"]]
+transform = Transform3D(-4.371139e-08, -0.34202012, 0.9396926, 0, 0.9396926, 0.34202012, -1, 1.4950174e-08, -4.1075268e-08, 58.44949, 2, -12.452244)
+
+[node name="Camera4" type="Camera3D" parent="Cameras" groups=["car_cameras"]]
+transform = Transform3D(1, 0, 0, 0, 0.9396927, 0.34202015, 0, -0.34202015, 0.9396927, 0, 2, -9.560001)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_i1uel")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(0.64641696, 0.14828919, 0.7484353, -0.76298445, 0.12563385, 0.6340908, 0, -0.9809315, 0.1943542, 0, 38.421753, 0)

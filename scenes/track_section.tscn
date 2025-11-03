@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://cwfxatjqfiywr"]
+
+[ext_resource type="PackedScene" uid="uid://dc0xxropqchr0" path="res://TrackSurface.glb" id="1_uvhxl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4lwxu"]
+size = Vector3(0.46020508, 0.6855469, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uvhxl"]
+size = Vector3(14, 0.1, 50)
+
+[node name="TrackSection" type="StaticBody3D"]
+
+[node name="TrackSurface" parent="." instance=ExtResource("1_uvhxl")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3687363, 0.3811674, 0)
+shape = SubResource("BoxShape3D_4lwxu")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3581586, 0.3811674, 0)
+shape = SubResource("BoxShape3D_4lwxu")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_uvhxl")

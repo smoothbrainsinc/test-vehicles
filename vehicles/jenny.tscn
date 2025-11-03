@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3 uid="uid://crt12uvy5op42"]
+
+[ext_resource type="PackedScene" uid="uid://b1ysg7tbnhu4y" path="res://lopolyTruck.glb" id="1_nt2gf"]
+[ext_resource type="Script" path="res://vehicle_debug_overlay.gd" id="2_8o1cl"]
+[ext_resource type="Script" path="res://npc_ai.gd" id="2_wab45"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2mbqk"]
+size = Vector3(2.605, 1.72, 5)
+
+[node name="lopolyTruck" instance=ExtResource("1_nt2gf")]
+script = ExtResource("2_wab45")
+
+[node name="truck" parent="." index="0"]
+transform = Transform3D(0.99999684, 0.0025132715, 0, -0.0025132715, 0.99999684, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="wheel_FR" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.803, 0.432, 1.121)
+
+[node name="wheel_RR" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.79920816, 0.432, -2.305)
+
+[node name="wheel_RL" parent="." index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.803, 0.432, -2.305)
+
+[node name="wheelFL" type="VehicleWheel3D" parent="." index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.803, 0.432, 1.121)
+use_as_steering = true
+wheel_radius = 0.4
+
+[node name="wheelFR" type="VehicleWheel3D" parent="." index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.803, 0.432, 1.121)
+use_as_steering = true
+wheel_radius = 0.4
+
+[node name="wheelRL" type="VehicleWheel3D" parent="." index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.803, 0.432, -2.305)
+use_as_traction = true
+wheel_radius = 0.4
+
+[node name="wheelRR" type="VehicleWheel3D" parent="." index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.803, 0.432, -2.305)
+use_as_traction = true
+wheel_radius = 0.4
+
+[node name="Node3D" type="Node3D" parent="." index="9"]
+script = ExtResource("2_8o1cl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94432974, -0.58365774)
+shape = SubResource("BoxShape3D_2mbqk")
