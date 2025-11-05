@@ -9,6 +9,15 @@ size = Vector3(1.71, 1.08, 6.29)
 [node name="realDrag" instance=ExtResource("1_an833")]
 mass = 500.0
 
+[node name="body" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="tire-front_left" parent="body" index="0"]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.39826918, -0.42391485, 4.923012)
+
+[node name="tire-front_right" parent="body" index="1"]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.39797166, -0.4239149, 4.923012)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54672337, 0.3795867)
 shape = SubResource("BoxShape3D_g8ksb")

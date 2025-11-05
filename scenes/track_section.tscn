@@ -17,7 +17,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3687363, 0.3811674, 0)
 shape = SubResource("BoxShape3D_4lwxu")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3581586, 0.3811674, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.358, 0.381, 0)
 shape = SubResource("BoxShape3D_4lwxu")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="."]

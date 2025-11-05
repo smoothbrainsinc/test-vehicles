@@ -1,4 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://bbssvd4xrvryt"]
+[gd_scene load_steps=5 format=3 uid="uid://bbssvd4xrvryt"]
+
+[ext_resource type="PackedScene" uid="uid://dsw50kcu4wsdj" path="res://crowdbleachers.glb" id="1_0ibc6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1faf1"]
 size = Vector3(100, 0.1, 1500)
@@ -19,3 +21,6 @@ shape = SubResource("BoxShape3D_1faf1")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
 mesh = SubResource("BoxMesh_3p7m3")
 surface_material_override/0 = SubResource("StandardMaterial3D_ffiwp")
+
+[node name="crowdbleachers" parent="." instance=ExtResource("1_0ibc6")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -29.580002, 0.32544023, 43.210205)

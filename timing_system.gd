@@ -1,6 +1,5 @@
 extends Node3D
 
-## NHRA-Accurate Timing System
 ## Automatically detects vehicles by group membership
 
 signal race_results(lane: String, data: Dictionary)

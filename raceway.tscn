@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://113mxh22bnum" path="res://cameras.gd" id="5_fjp6s"]
 
 [node name="root" type="Node3D"]
-transform = Transform3D(0.9977103, 0, 0.0676322, 0, 1, 0, -0.0676322, 0, 0.9977103, 0, 0, 0)
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
 
 [node name="race_manager" type="Node3D" parent="."]
 script = ExtResource("4_6aisw")
@@ -30,7 +30,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 6.86
 transform = Transform3D(1.0000001, 0, 0, 0, 0.9396927, 0.34202015, 0, -0.3420202, 0.9396927, -2.5112214, 5.011697, 7.849771)
 
 [node name="Camera5" type="Camera3D" parent="Cameras"]
-transform = Transform3D(-1, -2.1149484e-08, 8.482595e-08, 0, 0.9702957, 0.2419219, -8.742278e-08, 0.2419219, -0.9702957, 0, 21.78801, -477.25858)
+transform = Transform3D(-1.0000001, -1.8626451e-08, 7.4505806e-08, 0, 0.9702958, 0.24192189, -8.940697e-08, 0.24192192, -0.9702958, 0, 21.78801, -477.2586)
 projection = 1
 size = 7.98
 

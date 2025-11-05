@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3 uid="uid://dijh3qq1b8gs"]
+
+[ext_resource type="PackedScene" uid="uid://s6n6flv8gp8p" path="res://vehicles/DRAGvAN.glb" id="1_8ruio"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_21yin"]
+size = Vector3(2.48, 2.47, 5.11)
+
+[node name="DRAGvAN" instance=ExtResource("1_8ruio")]
+
+[node name="wheel-FL2" type="VehicleWheel3D" parent="." index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.016, -0.939)
+use_as_steering = true
+wheel_rest_length = 0.3
+wheel_friction_slip = 20.0
+
+[node name="wheel-FR2" type="VehicleWheel3D" parent="." index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.016, -0.939)
+use_as_steering = true
+wheel_rest_length = 0.3
+wheel_friction_slip = 20.0
+
+[node name="wheel-RL2" type="VehicleWheel3D" parent="." index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.032, -3.756)
+use_as_traction = true
+wheel_rest_length = 0.3
+wheel_friction_slip = 20.0
+suspension_travel = 0.5
+
+[node name="wheel-RR2" type="VehicleWheel3D" parent="." index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.032, -3.756)
+use_as_traction = true
+wheel_rest_length = 0.3
+wheel_friction_slip = 20.0
+suspension_travel = 0.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8054161, -2.15)
+shape = SubResource("BoxShape3D_21yin")

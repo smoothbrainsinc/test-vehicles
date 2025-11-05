@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bm5ji86nt57kx" path="res://scenes/track1000.tscn" id="1_mcas1"]
 [ext_resource type="PackedScene" uid="uid://bbssvd4xrvryt" path="res://scenes/grounds.tscn" id="2_04u10"]
-[ext_resource type="Script" path="res://timing_system.gd" id="4_vx7pv"]
+[ext_resource type="Script" uid="uid://d2oerfwel5rd3" path="res://timing_system.gd" id="4_vx7pv"]
 [ext_resource type="PackedScene" uid="uid://dr1qaglmyyqny" path="res://start_tree.glb" id="5_euldt"]
 [ext_resource type="Script" path="res://start_tree.gd" id="6_7shus"]
 
@@ -58,5 +58,5 @@ mesh = SubResource("BoxMesh_7bjy2")
 surface_material_override/0 = SubResource("StandardMaterial3D_hvfri")
 
 [node name="start_tree" parent="." instance=ExtResource("5_euldt")]
-transform = Transform3D(-2, 0, -3.019916e-07, 0, 2, 0, 3.019916e-07, 0, -2, 0, 0, -400.1866)
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0, -400.1866)
 script = ExtResource("6_7shus")
